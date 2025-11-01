@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checking Link Safety...</title>
+  <link rel="stylesheet" href="warning.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Loading State -->
+    <div id="loading" class="state-panel">
+      <div class="spinner"></div>
+      <h1>Checking Link Safety</h1>
+      <p class="url-display" id="checking-url"></p>
+      <p class="description">Please wait while we verify this link...</p>
+    </div>
+
+    <!-- Safe State -->
+    <div id="safe" class="state-panel hidden">
+      <div class="icon success-icon">✓</div>
+      <h1>Safe to Proceed</h1>
+      <p class="url-display" id="safe-url"></p>
+      <p class="description">This link has been verified as safe.</p>
+      <button id="proceed-btn" class="btn btn-primary">Continue to Website</button>
+    </div>
+
+    <!-- Warning State -->
+    <div id="warning" class="state-panel hidden">
+      <div class="icon warning-icon">⚠</div>
+      <h1>Phishing Warning</h1>
+      <p class="url-display" id="warning-url"></p>
+      
+      <div class="details">
+        <div class="detail-item">
+          <span class="label">Threat Level:</span>
+          <span class="value" id="confidence"></span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Category:</span>
+          <span class="value" id="category"></span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Reason:</span>
+          <span class="value" id="reason"></span>
+        </div>
+      </div>
+
+      <div class="confidence-bar">
+        <div class="confidence-fill" id="confidence-fill"></div>
+      </div>
+
+      <div class="actions">
+        <button id="go-back-btn" class="btn btn-danger">Go Back to Safety</button>
+        <button id="proceed-anyway-btn" class="btn btn-secondary">Proceed Anyway (Not Recommended)</button>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div id="error" class="state-panel hidden">
+      <div class="icon error-icon">✕</div>
+      <h1>Unable to Verify Link</h1>
+      <p class="url-display" id="error-url"></p>
+      <p class="description" id="error-message">Could not connect to security service.</p>
+      <div class="actions">
+        <button id="retry-btn" class="btn btn-primary">Retry</button>
+        <button id="proceed-unverified-btn" class="btn btn-secondary">Proceed Without Verification</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="warning.js"></script>
+</body>
+</html>
